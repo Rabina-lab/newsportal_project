@@ -1,0 +1,20 @@
+<h3 class="mb-4 section-title"><span>User Comments (3)</span></h3>
+{% if request.user.is_authenticated %}
+        <div class="card p-4 shadow-sm mb-4">
+          <form action= "{% url 'add-comment' pk=post.id %}" method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="commentText" class="form-label">Leave a Comment</label>
+              {{ form.content.errors }}
+              <textarea class="form-control"
+                        id="commentText"
+                        name="content"
+                        rows="4"
+                        placeholder="Write your comment here...">{{ form.content.value|default_if_none:"" }}</textarea>
+
+            </div>
+            <button type="submit" class="btn btn-success">Post Comment</button>
+          </form>
+        </div>
+{% endif %}
+
